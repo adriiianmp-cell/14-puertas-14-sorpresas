@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7d263f">
+<title>14 puertas, 14 sorpresas ❤️</title>
+<style>
+:root{--wine:#7d263f;--rose:#c65d79;--cream:#fff8f4;--ink:#39252b;--gold:#d8ad67;--muted:#806d72}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 5%,#f8dce2 0,transparent 32%),linear-gradient(145deg,#fff8f4,#f5e5e6);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+main{width:min(920px,92vw);margin:auto;padding:34px 0 56px}
+.hero{text-align:center;padding:28px 16px 22px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:var(--rose)}
+h1{font-size:clamp(34px,7vw,58px);font-weight:normal;line-height:1.04;margin:14px 0 12px;color:var(--wine)}
+.subtitle{font-size:17px;line-height:1.55;max-width:570px;margin:0 auto;color:#70565e}
+.heart{color:var(--rose);font-size:24px;margin-top:12px}
+.progress-wrap{max-width:600px;margin:18px auto 28px;background:#ead4d7;border-radius:20px;height:9px;overflow:hidden}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .35s}
+.progress-label{text-align:center;font:12px Arial,sans-serif;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.door{border:1px solid #e8cdd2;background:rgba(255,255,255,.78);border-radius:17px;padding:17px 12px;text-align:center;min-height:145px;box-shadow:0 7px 22px #7d263f0c;transition:transform .2s,border-color .2s}
+.door:hover{transform:translateY(-2px);border-color:#d99aaa}
+.door .number{font:11px Arial,sans-serif;letter-spacing:.15em;color:var(--muted)}
+.door .symbol{font-size:31px;margin:12px 0 8px}
+.door .state{font:12px Arial,sans-serif;color:var(--muted)}
+.door.unlocked{background:#fffaf0;border-color:#d8ad67}
+.door.unlocked .state{color:#8b672b;font-weight:bold}
+.door button{border:0;background:none;color:inherit;font:inherit;width:100%;cursor:pointer;padding:0}
+.door button:focus-visible,.action:focus-visible,input:focus-visible{outline:3px solid #d8ad67;outline-offset:3px}
+.panel{display:none;margin:24px auto 0;max-width:650px;background:#fffdfb;border:1px solid #e8cdd2;border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 15px 45px #7d263f12}
+.panel.show{display:block}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.close{border:0;background:#f6e8eb;border-radius:50%;width:34px;height:34px;font-size:19px;color:var(--wine);cursor:pointer}
+h2{font-weight:normal;color:var(--wine);font-size:29px;margin:22px 0 12px}
+.riddle{font-size:19px;line-height:1.65;margin:0 0 22px}
+.answer-row{display:flex;gap:9px}
+input{flex:1;min-width:0;border:1px solid #d9c2c7;border-radius:11px;padding:14px 13px;font-size:16px;background:white;color:var(--ink)}
+.action{border:0;border-radius:11px;background:var(--wine);color:white;padding:13px 17px;font:600 14px Arial,sans-serif;cursor:pointer}
+.action:hover{background:#632036}
+.feedback{min-height:24px;margin:13px 0 0;font:14px Arial,sans-serif;color:var(--rose)}
+.success{display:none;margin-top:20px;padding:18px;border-radius:14px;background:#fff5e3;border:1px solid #ead3a5}
+.success.show{display:block}
+.success strong{display:block;color:#805c24;font-size:19px;margin-bottom:7px}
+.success p{margin:0;line-height:1.5}
+.footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;margin:28px 0 0;line-height:1.6}
+.reset{display:block;margin:20px auto 0;border:0;background:transparent;color:#9b7c82;text-decoration:underline;font:12px Arial,sans-serif;cursor:pointer}
+@media(max-width:520px){main{padding-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.door{min-height:132px}.answer-row{flex-direction:column}.action{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="eyebrow">Una pequeña aventura para ti</div>
+  <h1>14 puertas,<br>14 sorpresas</h1>
+  <p class="subtitle">Rocío, tienes 14 bolsas esperándote. Cada una guarda una sorpresa, pero tendrás que resolver su misterio para saber qué número puedes abrir. Como te las llevarás todas a casa, podrás abrir cada bolsa desbloqueada cuando quieras. ❤️</p>
+  <div class="heart">✦ ♥ ✦</div>
+</header>
+<section aria-label="Progreso">
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="progress-label" id="progressLabel">0 de 14 regalos desbloqueados</div>
+</section>
+<section class="grid" id="grid" aria-label="Las catorce puertas"></section>
+<section class="panel" id="panel" aria-live="polite">
+  <div class="panel-top"><span id="panelNumber">Puerta 01</span><button class="close" id="close" aria-label="Cerrar">×</button></div>
+  <h2 id="panelTitle">Un pequeño misterio</h2>
+  <p class="riddle" id="riddle"></p>
+  <div class="answer-row" id="answerRow">
+    <input id="answer" type="text" placeholder="Escribe tu respuesta…" autocomplete="off" aria-label="Tu respuesta">
+    <button class="action" id="check">Desbloquear</button>
+  </div>
+  <p class="feedback" id="feedback"></p>
+  <div class="success" id="success"><strong>¡Puerta desbloqueada! ❤️</strong><p id="successText"></p></div>
+</section>
+<p class="footer">Para Rocío, con todo mi cariño. Que cada bolsa te recuerde lo especial que eres para mí.<br>Consejo: resuelve las puertas una a una y busca el regalo con el mismo número.</p>
+<button class="reset" id="reset">Reiniciar el juego</button>
+</main>
+<script>
+const puzzles = [
+ {q:"No se ve, no se compra y, aun así, puede arreglar un día entero. A veces dura un segundo y dice más que mil palabras. ¿Qué es?",a:["beso","un beso","el beso"]},
+ {q:"No tiene brazos, pero puede rodearte. No habla, pero a veces consigue que todo parezca estar bien. ¿Qué es?",a:["abrazo","un abrazo","el abrazo"]},
+ {q:"Late sin que se lo pidas y aparece dibujado en mil sitios cuando hablamos de amor. ¿Qué órgano es?",a:["corazon","el corazon","corazón","el corazón"]},
+ {q:"Llega cada año con luces, canciones y regalos. Su nombre también empieza por «N». ¿Qué celebración es?",a:["navidad","la navidad"]},
+ {q:"Estoy en el cielo cuando cae la noche, brillo sin ser una lámpara y muchas veces me piden deseos. ¿Qué soy?",a:["estrella","una estrella","la estrella"]},
+ {q:"Cambio de forma sin moverme de sitio, ilumino la noche y a veces parezco una sonrisa. ¿Qué soy?",a:["luna","la luna"]},
+ {q:"Puedo ser negro, blanco o con leche; me derrito con el calor y suelo alegrar los días. ¿Qué soy?",a:["chocolate","el chocolate"]},
+ {q:"No soy una persona, pero puedo hacer que alguien venga a tu memoria con solo una nota. ¿Qué soy?",a:["perfume","un perfume","el perfume","olor","un olor"]},
+ {q:"Te devuelvo tu imagen, pero nunca guardo una foto. Si sonríes, sonrío; si te vas, desapareces de mí. ¿Qué soy?",a:["espejo","el espejo","un espejo"]},
+ {q:"No se puede guardar en una caja ni comprar en una tienda. Cuando lo compartes con alguien especial, se convierte en recuerdo. ¿Qué es?",a:["tiempo","el tiempo"]},
+ {q:"Puede congelar un instante sin detenerlo de verdad. La miras años después y vuelves un poquito allí. ¿Qué es?",a:["foto","una foto","fotografia","fotografía","una fotografia","una fotografía"]},
+ {q:"No cuesta nada, puede contagiarse y a veces es la mejor respuesta sin decir una sola palabra. ¿Qué es?",a:["sonrisa","una sonrisa","la sonrisa","reir","reír"]},
+ {q:"Cuanto más se comparte, más crece. No cabe en un regalo, pero puede estar dentro de todos ellos. ¿Qué es?",a:["amor","el amor"]},
+ {q:"No soy tú ni soy yo por separado. Soy la palabra que usamos cuando caminamos, soñamos o hacemos planes juntos. ¿Qué palabra soy?",a:["nosotros","nosotras","juntos","juntas"]}
+];
+const symbols=["🎁","🗝️","💌","✨","🌙","💝","🍫","🌹","🪞","⏳","📸","😊","❤️","♾️"];
+let unlocked = new Set(JSON.parse(localStorage.getItem("14puertas_unlocked")||"[]"));
+let current = 0;
+const grid=document.getElementById("grid"),panel=document.getElementById("panel"),answer=document.getElementById("answer");
+function normalize(s){return s.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:]/g,"").trim().replace(/\s+/g," ")}
+function render(){
+ grid.innerHTML="";
+ puzzles.forEach((p,i)=>{
+  const done=unlocked.has(i);
+  const el=document.createElement("div");el.className="door"+(done?" unlocked":"");
+  const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",`Abrir puerta ${i+1}${done?", desbloqueada":", bloqueada"}`);
+  b.innerHTML=`<div class="number">REGALO ${String(i+1).padStart(2,"0")}</div><div class="symbol">${done?"💖":"🔒"}</div><div class="state">${done?"Desbloqueado":"Resolver acertijo"}</div>`;
+  b.addEventListener("click",()=>openPuzzle(i));el.appendChild(b);grid.appendChild(el);
+ });
+ document.getElementById("progress").style.width=(unlocked.size/14*100)+"%";
+ document.getElementById("progressLabel").textContent=`${unlocked.size} de 14 regalos desbloqueados`;
+}
+function openPuzzle(i){
+ current=i;const done=unlocked.has(i);
+ document.getElementById("panelNumber").textContent=`Puerta ${String(i+1).padStart(2,"0")} · Regalo ${i+1}`;
+ document.getElementById("panelTitle").textContent=done?"Esta puerta ya es tuya":"Un pequeño misterio";
+ document.getElementById("riddle").textContent=puzzles[i].q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("success").classList.toggle("show",done);
+ document.getElementById("successText").textContent=done?`¡Has desbloqueado la bolsa número ${i+1}! Ya puedes abrir en casa la bolsa que lleva ese número. ❤️`:"";
+ document.getElementById("answerRow").style.display=done?"none":"flex";
+ answer.value="";panel.classList.add("show");panel.scrollIntoView({behavior:"smooth",block:"nearest"});if(!done)setTimeout(()=>answer.focus(),250);
+}
+function check(){
+ const value=normalize(answer.value);
+ if(!value){document.getElementById("feedback").textContent="Escribe una respuesta para intentarlo. ❤️";return}
+ if(puzzles[current].a.some(x=>normalize(x)===value)){
+  unlocked.add(current);localStorage.setItem("14puertas_unlocked",JSON.stringify([...unlocked]));render();
+  document.getElementById("panelTitle").textContent="¡Lo has conseguido!";
+  document.getElementById("answerRow").style.display="none";
+  document.getElementById("feedback").textContent="";
+  document.getElementById("successText").textContent=current===13?"Has llegado hasta el final, Rocío. Ya puedes abrir la bolsa número 14. Y recuerda: lo más bonito de estos regalos no está dentro de las bolsas, sino en todos los momentos que nos quedan por vivir juntos. Te quiero. ❤️":`La bolsa número ${current+1} ya está desbloqueada. Ya puedes abrir en casa la bolsa que lleva ese número. ❤️`;
+  document.getElementById("success").classList.add("show");
+ }else{document.getElementById("feedback").textContent="Mmm… esa no es. Piensa un poquito más y vuelve a intentarlo. 💭"}
+}
+document.getElementById("check").addEventListener("click",check);
+answer.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+document.getElementById("close").addEventListener("click",()=>panel.classList.remove("show"));
+document.getElementById("reset").addEventListener("click",()=>{
+ if(confirm("¿Seguro que quieres bloquear de nuevo los 14 regalos? Se borrará el progreso de este navegador.")){
+  unlocked.clear();localStorage.removeItem("14puertas_unlocked");render();panel.classList.remove("show");
+ }
+});
+render();
+</script>
+</body>
+</html>
